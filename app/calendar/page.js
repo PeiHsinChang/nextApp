@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import styled from "styled-components";
+import Modal from "../../components/Modal/Modal";
 
 // 日期 date.getDate()
 // 月份 date.getMonth() (month-1)
@@ -65,12 +66,17 @@ export default function Calendar() {
         })}
         {dateStr.map((item, index) => {
           return (
-            <div key={index} className={`day ${item.isToday ? "red" : ""}`}>
+            <div
+              key={index}
+              className={`day ${item.isToday ? "red" : ""}`}
+              onClick={() => console.log({ item })}
+            >
               {item.date}
             </div>
           );
         })}
       </div>
+      {/* <Modal></Modal> */}
     </Wrapper>
   );
 }
